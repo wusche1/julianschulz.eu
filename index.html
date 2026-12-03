@@ -559,7 +559,7 @@
                 n = Math.min(Math.max(i, 1), pdf.numPages);
                 label.textContent = `${n} / ${pdf.numPages}`;
                 const page = await pdf.getPage(n);
-                const viewport = page.getViewport({ scale: canvas.clientWidth * devicePixelRatio / page.getViewport({ scale: 1 }).width });
+                const viewport = page.getViewport({ scale: deck.clientWidth * devicePixelRatio / page.getViewport({ scale: 1 }).width });
                 task?.cancel();
                 canvas.width = viewport.width;
                 canvas.height = viewport.height;

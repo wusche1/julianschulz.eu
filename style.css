@@ -265,7 +265,7 @@ h2 {
 .embed summary { cursor: pointer; width: fit-content; }
 .embed summary:hover { color: var(--accent); }
 .embed iframe { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 8px; border: 1px solid var(--line); border-radius: 4px; }
-.deck canvas { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; cursor: pointer; }
+.deck canvas { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; cursor: pointer; }
 .deck-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 6px; }
 .deck-nav button { font: inherit; font-size: 20px; line-height: 1; padding: 2px 12px; color: inherit; background: none; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
 .deck-nav button:hover, .deck-nav a:hover { color: var(--accent); border-color: var(--accent); }
