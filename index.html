@@ -380,6 +380,7 @@
 
     <nav class="site-nav">
         <a href="#research">Research</a>
+        <a href="#talks">Talks</a>
         <a href="#teaching">Teaching</a>
         <a href="#tools">Tools</a>
         <a href="#games">Games</a>
@@ -459,6 +460,23 @@
             </div>
         </section>
 
+        <section id="talks">
+            <h2>Talks</h2>
+            <div class="item">
+                <div class="item-title">Recursive Self-Improvement</div>
+                <div class="item-meta">Hasso Plattner Institute, Potsdam · November 2026</div>
+                <details class="embed">
+                    <summary>Video</summary>
+                    <iframe src="https://drive.google.com/file/d/1wU1AW2Tn0QF44c7_oRxmK2z86J8sWVtM/preview" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                </details>
+                <details class="embed deck" data-pdf="talks/recursive_self_improvement.pdf">
+                    <summary>Slides</summary>
+                    <canvas></canvas>
+                    <div class="deck-nav"><button data-step="-1">‹</button><span></span><button data-step="1">›</button><a href="talks/recursive_self_improvement.pdf">PDF</a></div>
+                </details>
+            </div>
+        </section>
+
         <section id="teaching">
             <h2>Teaching</h2>
             <div class="item">
@@ -531,6 +549,37 @@
         fetch('about.md').then(r => r.text()).then(t => document.querySelector('.about').innerHTML = marked.parse(t));
         const crest = document.querySelector('.crest');
         crest.onmousemove = e => crest.style.setProperty('--mx', e.clientX / innerWidth - .5);
+    </script>
+    <script type="module">
+        const pdfjs = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/';
+        document.querySelectorAll('.deck').forEach(deck => {
+            const canvas = deck.querySelector('canvas'), label = deck.querySelector('span');
+            let pdf, n = 1, task;
+            const show = async i => {
+                n = Math.min(Math.max(i, 1), pdf.numPages);
+                label.textContent = `${n} / ${pdf.numPages}`;
+                const page = await pdf.getPage(n);
+                const viewport = page.getViewport({ scale: canvas.clientWidth * devicePixelRatio / page.getViewport({ scale: 1 }).width });
+                task?.cancel();
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                task = page.render({ canvasContext: canvas.getContext('2d'), viewport });
+            };
+            deck.addEventListener('toggle', async () => {
+                if (!deck.open || pdf) return;
+                const lib = await import(pdfjs + 'pdf.min.mjs');
+                lib.GlobalWorkerOptions.workerSrc = pdfjs + 'pdf.worker.min.mjs';
+                pdf = await lib.getDocument(deck.dataset.pdf).promise;
+                show(1);
+            });
+            deck.querySelectorAll('button').forEach(b => b.onclick = () => show(n + +b.dataset.step));
+            canvas.onclick = e => show(n + (e.offsetX < canvas.clientWidth / 3 ? -1 : 1));
+            document.addEventListener('keydown', e => {
+                if (!deck.open || !pdf) return;
+                if (e.key === 'ArrowRight') show(n + 1);
+                if (e.key === 'ArrowLeft') show(n - 1);
+            });
+        });
     </script>
 </body>
 </html>

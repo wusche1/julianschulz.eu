@@ -261,6 +261,17 @@ h2 {
     color: var(--accent);
 }
 
+.embed { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.embed summary { cursor: pointer; width: fit-content; }
+.embed summary:hover { color: var(--accent); }
+.embed iframe { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 8px; border: 1px solid var(--line); border-radius: 4px; }
+.deck canvas { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; cursor: pointer; }
+.deck-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 6px; }
+.deck-nav button { font: inherit; font-size: 20px; line-height: 1; padding: 2px 12px; color: inherit; background: none; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.deck-nav button:hover, .deck-nav a:hover { color: var(--accent); border-color: var(--accent); }
+.deck-nav a { border-bottom: 1px solid var(--line); }
+.deck-nav span { min-width: 56px; text-align: center; }
+
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 32px; }
 
 .more { display: inline-block; margin-top: 4px; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
